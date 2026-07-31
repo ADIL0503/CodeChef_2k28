@@ -1,0 +1,386 @@
+/* ==========================================================================
+   CodeChef 2K28 — Shared Stylesheet
+   Palette: white base, blue accent, soft shadows, rounded corners
+   ========================================================================== */
+
+:root {
+  --blue: #2457e8;
+  --blue-dark: #173aad;
+  --blue-light: #eaf0ff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --border: #e6e9f2;
+  --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+  --shadow-hover: 0 16px 40px rgba(36, 87, 232, 0.18);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --font-display: "Poppins", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint dotted-grid backdrop gives a "code editor canvas" feel without
+   breaking the plain white background requirement. */
+body {
+  background-image: radial-gradient(circle, #e9edfb 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-attachment: fixed;
+}
+
+/* -------------------------------------------------------------------- */
+/* Top bar / brand                                                       */
+/* -------------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-prompt {
+  font-family: var(--font-mono);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* -------------------------------------------------------------------- */
+/* Hero / page heading                                                   */
+/* -------------------------------------------------------------------- */
+
+.hero {
+  text-align: center;
+  padding: 40px 20px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  color: var(--blue);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.hero-title span {
+  color: var(--blue);
+}
+
+.hero-subtitle {
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------------- */
+/* Team cards                                                            */
+/* -------------------------------------------------------------------- */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.team-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 38px 24px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.team-card:hover,
+.team-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--blue);
+  outline: none;
+}
+
+.team-card.active {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  box-shadow: var(--shadow-hover);
+}
+
+.team-card.active::after {
+  content: "Selected";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--blue);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.team-card-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 1.6rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.team-card.active .team-card-icon {
+  background: var(--blue);
+  color: #fff;
+}
+
+.team-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.team-card-count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------- */
+/* Member table                                                          */
+/* -------------------------------------------------------------------- */
+
+.table-section {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.1s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.table-heading h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.table-heading .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.table-wrapper {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+table.roster {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.roster thead {
+  background: var(--blue);
+}
+
+table.roster thead th {
+  color: #ffffff;
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+table.roster tbody td {
+  padding: 15px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.98rem;
+}
+
+table.roster tbody tr {
+  transition: background 0.2s ease;
+}
+
+table.roster tbody tr:hover {
+  background: var(--blue-light);
+}
+
+table.roster tbody tr:nth-child(even) {
+  background: #fafbff;
+}
+
+table.roster tbody tr:nth-child(even):hover {
+  background: var(--blue-light);
+}
+
+.roll,
+.phone {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------------- */
+/* Footer                                                                */
+/* -------------------------------------------------------------------- */
+
+.site-footer {
+  text-align: center;
+  padding: 24px 20px 40px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+
+/* -------------------------------------------------------------------- */
+/* Responsive breakpoints                                                */
+/* -------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .team-card {
+    padding: 28px 20px;
+  }
+
+  .hero {
+    padding: 30px 16px 10px;
+  }
+
+  table.roster thead th,
+  table.roster tbody td {
+    padding: 12px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Stack the table into a card list so nothing overflows small screens */
+  table.roster thead {
+    display: none;
+  }
+
+  table.roster,
+  table.roster tbody,
+  table.roster tr,
+  table.roster td {
+    display: block;
+    width: 100%;
+  }
+
+  table.roster tr {
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  table.roster tbody tr:first-child {
+    border-top: none;
+  }
+
+  table.roster td {
+    padding: 4px 0;
+    border-top: none !important;
+    font-size: 0.92rem;
+  }
+
+  table.roster td::before {
+    content: attr(data-label);
+    display: inline-block;
+    width: 110px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+}
